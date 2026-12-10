@@ -1,14 +1,8 @@
-Thu Dec 10 21:24:54 UTC 2026
+Thu Dec 10 21:26:56 UTC 2026
 1) app autenticada OK
-Traceback (most recent call last):
-  File "/home/runner/work/Agentes-ejecutor-demo/Agentes-ejecutor-demo/prueba_lectura.py", line 32, in <module>
-    main()
-  File "/home/runner/work/Agentes-ejecutor-demo/Agentes-ejecutor-demo/prueba_lectura.py", line 10, in main
-    cs = c.cuentas()
-         ^^^^^^^^^^^
-  File "/home/runner/work/Agentes-ejecutor-demo/Agentes-ejecutor-demo/ctrader_api.py", line 30, in cuentas
-    return self.pedir(2149, {'accessToken': self.k['CTRADER_ACCESS_TOKEN']}).get('ctidTraderAccount', [])
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Agentes-ejecutor-demo/Agentes-ejecutor-demo/ctrader_api.py", line 23, in pedir
-    raise RuntimeError(m.get('payload'))
-RuntimeError: {'errorCode': 'CH_ACCESS_TOKEN_INVALID', 'description': 'Invalid access token'}
+2) cuentas del token: 1
+   - cuenta …528  demo=True  bróker=Pepperstone
+3) cuenta demo autenticada OK
+4) saldo demo: 10,000.00
+5) posiciones abiertas: 0, órdenes pendientes: 0
+6) símbolos disponibles: 1949

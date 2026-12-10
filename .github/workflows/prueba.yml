@@ -1,6 +1,10 @@
 name: Prueba de lectura cTrader
 on:
   workflow_dispatch:
+  push:
+    paths: ['pedir_prueba.txt']
+permissions:
+  contents: write
 jobs:
   prueba:
     runs-on: ubuntu-latest
@@ -11,8 +15,19 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install websocket-client==1.8.0
-      - run: python prueba_lectura.py
+      - name: Prueba (solo lectura)
         env:
           CTRADER_CLIENT_ID: ${{ secrets.CTRADER_CLIENT_ID }}
           CTRADER_SECRET: ${{ secrets.CTRADER_SECRET }}
           CTRADER_ACCESS_TOKEN: ${{ secrets.CTRADER_ACCESS_TOKEN }}
+        run: |
+          mkdir -p resultados
+          (date -u; python prueba_lectura.py) > resultados/prueba.txt 2>&1 || true
+          cat resultados/prueba.txt
+      - name: Guardar resultado
+        run: |
+          git config user.name "ejecutor-demo"
+          git config user.email "actions@users.noreply.github.com"
+          git add resultados/prueba.txt
+          git commit -m "Resultado de la prueba de lectura" || exit 0
+          git push

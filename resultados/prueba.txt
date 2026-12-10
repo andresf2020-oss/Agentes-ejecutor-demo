@@ -1,12 +1,14 @@
-Thu Dec 10 21:11:32 UTC 2026
+Thu Dec 10 21:24:54 UTC 2026
+1) app autenticada OK
 Traceback (most recent call last):
   File "/home/runner/work/Agentes-ejecutor-demo/Agentes-ejecutor-demo/prueba_lectura.py", line 32, in <module>
     main()
-  File "/home/runner/work/Agentes-ejecutor-demo/Agentes-ejecutor-demo/prueba_lectura.py", line 8, in main
-    c.app()
-  File "/home/runner/work/Agentes-ejecutor-demo/Agentes-ejecutor-demo/ctrader_api.py", line 27, in app
-    return self.pedir(2100, {'clientId': self.k['CTRADER_CLIENT_ID'], 'clientSecret': self.k['CTRADER_SECRET']})
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Agentes-ejecutor-demo/Agentes-ejecutor-demo/prueba_lectura.py", line 10, in main
+    cs = c.cuentas()
+         ^^^^^^^^^^^
+  File "/home/runner/work/Agentes-ejecutor-demo/Agentes-ejecutor-demo/ctrader_api.py", line 30, in cuentas
+    return self.pedir(2149, {'accessToken': self.k['CTRADER_ACCESS_TOKEN']}).get('ctidTraderAccount', [])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/Agentes-ejecutor-demo/Agentes-ejecutor-demo/ctrader_api.py", line 23, in pedir
     raise RuntimeError(m.get('payload'))
-RuntimeError: {'errorCode': 'CH_CLIENT_AUTH_FAILURE', 'description': 'clientId or clientSecret is incorrect'}
+RuntimeError: {'errorCode': 'CH_ACCESS_TOKEN_INVALID', 'description': 'Invalid access token'}

@@ -1,4 +1,4 @@
-Thu Dec 10 21:26:56 UTC 2026
+Thu Dec 10 21:28:44 UTC 2026
 1) app autenticada OK
 2) cuentas del token: 1
    - cuenta …528  demo=True  bróker=Pepperstone
@@ -6,3 +6,6 @@ Thu Dec 10 21:26:56 UTC 2026
 4) saldo demo: 10,000.00
 5) posiciones abiertas: 0, órdenes pendientes: 0
 6) símbolos disponibles: 1949
+encontrados 41 faltan []
+nombres parecidos a los que faltan: []
+moneda depósito id: 5 apalancamiento: 40000

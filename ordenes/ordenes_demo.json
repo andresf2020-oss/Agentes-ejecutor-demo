@@ -1,45 +1,30 @@
 {
- "vela": "2026-12-09",
- "creado_utc": "2026-12-10T21:31:14+00:00",
+ "vela": "2026-12-10",
+ "creado_utc": "2026-12-10T22:42:01+00:00",
  "cuenta_usd": 50000.0,
  "ordenes": [
   {
-   "id": "2026-12-09_EURGBP_-1",
-   "simbolo": "EURGBP",
-   "dir": -1,
-   "entrada": 0.83393,
-   "stop": 0.8380950268281273,
-   "objetivo": 0.8255999463437453,
-   "atr": 0.002776684552084907,
-   "riesgo_usd": 250.0,
-   "pct": 0.005,
-   "lote_ref": 0.46,
-   "principal": false,
+   "id": "2026-12-10_AUDCHF_+1",
+   "simbolo": "AUDCHF",
+   "dir": 1,
+   "entrada": 0.5628399848937988,
+   "stop": 0.5553564381932369,
+   "objetivo": 0.5778070782949227,
+   "atr": 0.004989031133707966,
+   "riesgo_usd": 500.0,
+   "pct": 0.01,
+   "lote_ref": 0.6,
+   "principal": true,
    "sistemas": [
+    "am_contrario",
     "bono10_6m",
     "carry_bc",
-    "sin_filtro"
+    "sin_filtro",
+    "unif_fx_A",
+    "unif_fx_B"
    ],
-   "moneda": "GBP",
-   "usd_por_moneda": 1.30427
-  },
-  {
-   "id": "2026-12-09_GER40_+1",
-   "simbolo": "GER40",
-   "dir": 1,
-   "entrada": 26065.5,
-   "stop": 25492.99222694156,
-   "objetivo": 27210.51554611688,
-   "atr": 381.6718487056278,
-   "riesgo_usd": 250.0,
-   "pct": 0.005,
-   "lote_ref": 0.4,
-   "principal": false,
-   "sistemas": [
-    "unif_indices_B"
-   ],
-   "moneda": "EUR",
-   "usd_por_moneda": 1.0877
+   "moneda": "CHF",
+   "usd_por_moneda": 1.0996744963490808
   }
  ]
 }

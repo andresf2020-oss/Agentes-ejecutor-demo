@@ -1,6 +1,11 @@
 """Cliente mínimo de cTrader Open API (JSON por WebSocket, puerto 5036). Llaves por variables de entorno (secretos del repo)."""
+import base64
+import hashlib
 import json
 import os
+import time
+import urllib.parse
+import urllib.request
 import uuid
 
 import websocket
@@ -11,7 +16,12 @@ HOST = 'wss://demo.ctraderapi.com:5036'  # SOLO demo: este repositorio nunca se 
 class Cliente:
     def __init__(self):
         self.ws = websocket.create_connection(HOST, timeout=30)
-        self.k = {n: os.environ[n] for n in ('CTRADER_CLIENT_ID', 'CTRADER_SECRET', 'CTRADER_ACCESS_TOKEN')}
+        self.k = {n: os.environ.get(n, '') for n in ('CTRADER_CLIENT_ID', 'CTRADER_SECRET', 'CTRADER_ACCESS_TOKEN')}
+        t = leer_tokens()
+        if t:
+            if t['expira'] - time.time() < 7 * 86400:
+                t = refrescar(t)
+            self.k['CTRADER_ACCESS_TOKEN'] = t['access']
 
     def pedir(self, tipo, payload, espera=None):
         mid = uuid.uuid4().hex[:12]
@@ -34,3 +44,31 @@ class Cliente:
 
     def cerrar(self):
         self.ws.close()
+
+
+# Tokens: tokens.enc va cifrado con una clave derivada de CTRADER_SECRET (secreto del repo); se renueva solo cuando
+# faltan menos de 7 días y el workflow sube el archivo nuevo. Así nadie tiene que volver a pegar el token cada mes.
+ARCH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tokens.enc')
+
+
+def _f():
+    from cryptography.fernet import Fernet
+    return Fernet(base64.urlsafe_b64encode(hashlib.sha256(os.environ['CTRADER_SECRET'].encode()).digest()))
+
+
+def leer_tokens():
+    if not os.path.exists(ARCH):
+        return None
+    return json.loads(_f().decrypt(open(ARCH, 'rb').read()))
+
+
+def refrescar(t):
+    q = urllib.parse.urlencode({'grant_type': 'refresh_token', 'refresh_token': t['refresh'],
+                                'client_id': os.environ['CTRADER_CLIENT_ID'], 'client_secret': os.environ['CTRADER_SECRET']})
+    d = json.load(urllib.request.urlopen(f'https://openapi.ctrader.com/apps/token?{q}', timeout=30))
+    if not d.get('accessToken'):
+        raise RuntimeError(f"no se pudo renovar el token: {d.get('errorCode')} {d.get('description')}")
+    t = {'access': d['accessToken'], 'refresh': d['refreshToken'], 'expira': int(time.time()) + int(d['expiresIn'])}
+    open(ARCH, 'wb').write(_f().encrypt(json.dumps(t).encode()))
+    print('token renovado')
+    return t

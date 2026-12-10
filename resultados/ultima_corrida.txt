@@ -1,0 +1,5 @@
+Thu Dec 10 21:31:31 UTC 2026
+saldo demo 10,000.00
+{'id': '2026-12-09_EURGBP_-1', 'simbolo': 'EURGBP', 'dir': -1, 'stop': 0.8380950268281273, 'objetivo': 0.8255999463437453, 'lote': 0.08, 'precio': 0.83373, 'ticket': '', 'detalle': 'saldo 10,000', 'riesgo_usd': 46, 'estado': 'probar'}
+{'id': '2026-12-09_GER40_+1', 'simbolo': 'GER40', 'dir': 1, 'stop': 25492.99222694156, 'objetivo': 27210.51554611688, 'lote': '', 'precio': 25370.2, 'ticket': '', 'detalle': 'a 1.82 ATR', 'estado': 'lejos', 'riesgo_usd': ''}
+posiciones abiertas: 0

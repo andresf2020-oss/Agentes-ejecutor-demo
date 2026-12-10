@@ -1,0 +1,178 @@
+"""Ejecutor de señales DEMO en cTrader (corre en GitHub Actions; 10 dic 2026, Andrés eligió GitHub Actions).
+
+Lee ordenes/ordenes_demo.json (lo sube la nube a las 5:41 PM Bogotá) y abre cada orden a mercado en la cuenta DEMO de
+cTrader con su stop y objetivo. Protecciones (iguales al ejecutor de MT5):
+  - solo se conecta al servidor DEMO (demo.ctraderapi.com) y solo usa cuentas con isLive = false;
+  - órdenes de los últimos 3 días, nunca la misma dos veces (resultados/ejecutadas.csv); "lejos" se reintenta;
+  - no abre si el precio está a más de 0,3 ATR de la entrada, ni si ya tocó stop u objetivo desde la señal ("vencida");
+  - lote = riesgo % del SALDO REAL de la cuenta / pérdida por unidad hasta el stop (redondeo hacia abajo); si el mínimo
+    arriesga más de 1,5 veces lo previsto, no abre;
+  - etiqueta "demo990901" y comentario con el id. Nunca cierra ni modifica posiciones.
+Siempre escribe resultados/posiciones.csv (posiciones abiertas, a mano o del ejecutor) para los avisos de Telegram.
+Uso: python ejecutar.py [--probar]
+"""
+import csv
+import json
+import os
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+
+from ctrader_api import Cliente
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+ORD = os.path.join(BASE, 'ordenes', 'ordenes_demo.json')
+EJE = os.path.join(BASE, 'resultados', 'ejecutadas.csv')
+POS = os.path.join(BASE, 'resultados', 'posiciones.csv')
+SIM = json.load(open(os.path.join(BASE, 'simbolos.json')))
+TOL = 0.3
+PROBAR = '--probar' in sys.argv
+P = 100000  # cTrader manda precios en 1/100000
+CAMPOS = ['hora_utc', 'id', 'simbolo', 'dir', 'estado', 'lote', 'precio', 'stop', 'objetivo', 'riesgo_usd', 'ticket', 'detalle']
+
+
+def anotar(f):
+    os.makedirs(os.path.dirname(EJE), exist_ok=True)
+    nuevo = not os.path.exists(EJE)
+    with open(EJE, 'a', newline='', encoding='utf-8') as fh:
+        w = csv.DictWriter(fh, fieldnames=CAMPOS)
+        if nuevo:
+            w.writeheader()
+        w.writerow({'hora_utc': datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S'), **f})
+    print(f)
+
+
+def hechas():
+    if not os.path.exists(EJE):
+        return set()
+    return {r['id'] for r in csv.DictReader(open(EJE, encoding='utf-8')) if r['estado'] in ('abierta', 'vencida', 'lote_grande')}
+
+
+def precios(c, cid, ids):
+    c.pedir(2127, {'ctidTraderAccountId': cid, 'symbolId': ids})
+    out, fin = {}, time.time() + 15
+    while time.time() < fin and len(out) < len(ids):
+        import json as _j
+        m = _j.loads(c.ws.recv())
+        if m.get('payloadType') == 2131:
+            p = m['payload']
+            q = out.setdefault(p['symbolId'], {})
+            for k in ('bid', 'ask'):
+                if k in p:
+                    q[k] = p[k] / P
+            if 'bid' not in q or 'ask' not in q:
+                continue
+    return {k: v for k, v in out.items() if 'bid' in v and 'ask' in v}
+
+
+def extremos(c, cid, sid, desde):
+    try:
+        r = c.pedir(2137, {'ctidTraderAccountId': cid, 'symbolId': sid, 'period': 9,
+                           'fromTimestamp': int(desde.timestamp() * 1000), 'toTimestamp': int(time.time() * 1000)})
+        b = r.get('trendbar', [])
+        if not b:
+            return None
+        lo = min(x['low'] for x in b) / P
+        hi = max(x['low'] + x.get('deltaHigh', 0) for x in b) / P
+        return hi, lo
+    except Exception as e:
+        print('sin velas H1', e)
+        return None
+
+
+def posiciones(c, cid):
+    r = c.pedir(2124, {'ctidTraderAccountId': cid})
+    nombre = {v['id']: k for k, v in SIM.items()}
+    os.makedirs(os.path.dirname(POS), exist_ok=True)
+    with open(POS, 'w', newline='', encoding='utf-8') as fh:
+        w = csv.writer(fh)
+        w.writerow(['simbolo', 'dir', 'lote', 'precio', 'sl', 'tp', 'etiqueta', 'hora_utc'])
+        for p in r.get('position', []):
+            t = p.get('tradeData', {})
+            k = nombre.get(t.get('symbolId'), str(t.get('symbolId')))
+            lot = t.get('volume', 0) / SIM[k]['lotSize'] if k in SIM else ''
+            w.writerow([k, 1 if t.get('tradeSide') in (1, 'BUY') else -1, lot, p.get('price'), p.get('stopLoss'), p.get('takeProfit'),
+                        t.get('label', ''), datetime.fromtimestamp(t.get('openTimestamp', 0) / 1000, timezone.utc).strftime('%Y-%m-%d %H:%M')])
+    print('posiciones abiertas:', len(r.get('position', [])))
+
+
+def main():
+    c = Cliente()
+    try:
+        c.app()
+        demo = [a for a in c.cuentas() if not a.get('isLive')]
+        if not demo:
+            print('sin cuenta demo: no se hace nada')
+            return
+        cid = demo[0]['ctidTraderAccountId']
+        c.entrar(cid)
+        t = c.pedir(2121, {'ctidTraderAccountId': cid}).get('trader', {})
+        saldo = t.get('balance', 0) / 10 ** t.get('moneyDigits', 2)
+        print(f'saldo demo {saldo:,.2f}')
+        o = json.load(open(ORD, encoding='utf-8')) if os.path.exists(ORD) else {'vela': '', 'ordenes': []}
+        vela = o.get('vela') or ''
+        hoy = (datetime.now(timezone.utc) - timedelta(hours=5)).date()
+        ok = vela and (hoy - datetime.strptime(vela, '%Y-%m-%d').date()).days <= 3 and o.get('ordenes')
+        if not ok:
+            print('sin órdenes vigentes', vela)
+        else:
+            ya = hechas()
+            pend = [x for x in o['ordenes'] if x['id'] not in ya and x['simbolo'] in SIM]
+            px = precios(c, cid, sorted({SIM[x['simbolo']]['id'] for x in pend})) if pend else {}
+            for x in pend:
+                s, d, info = x['simbolo'], int(x['dir']), SIM[x['simbolo']]
+                base = {'id': x['id'], 'simbolo': s, 'dir': d, 'stop': x['stop'], 'objetivo': x['objetivo'], 'lote': '',
+                        'precio': '', 'ticket': '', 'detalle': ''}
+                q = px.get(info['id'])
+                if not q:
+                    anotar({**base, 'estado': 'error', 'riesgo_usd': '', 'detalle': 'sin precio'})
+                    continue
+                precio = q['ask'] if d > 0 else q['bid']
+                base['precio'] = precio
+                if abs(precio - x['entrada']) > TOL * x['atr']:
+                    anotar({**base, 'estado': 'lejos', 'riesgo_usd': '', 'detalle': f'a {abs(precio - x["entrada"]) / x["atr"]:.2f} ATR'})
+                    continue
+                desde = datetime.strptime(vela, '%Y-%m-%d').replace(tzinfo=timezone.utc) + timedelta(hours=23)
+                ex = extremos(c, cid, info['id'], desde)
+                pasado = (d > 0 and not (x['stop'] < precio < x['objetivo'])) or (d < 0 and not (x['objetivo'] < precio < x['stop']))
+                if ex:
+                    hi, lo = ex
+                    pasado |= (d > 0 and (lo <= x['stop'] or hi >= x['objetivo'])) or (d < 0 and (hi >= x['stop'] or lo <= x['objetivo']))
+                if pasado:
+                    anotar({**base, 'estado': 'vencida', 'riesgo_usd': '', 'detalle': 'ya tocó stop u objetivo'})
+                    continue
+                riesgo = saldo * x.get('pct', 0.005)
+                por_unidad = abs(precio - x['stop']) * x.get('usd_por_moneda', 1.0)
+                unidades_lote = info['lotSize'] / 100
+                vol = int(riesgo / por_unidad * 100 / info['stepVolume']) * info['stepVolume']
+                if vol < info['minVolume']:
+                    if info['minVolume'] / 100 * por_unidad > 1.5 * riesgo:
+                        anotar({**base, 'estado': 'lote_grande', 'riesgo_usd': round(riesgo), 'lote': info['minVolume'] / info['lotSize']})
+                        continue
+                    vol = info['minVolume']
+                vol = min(vol, info['maxVolume'])
+                lote = vol / info['lotSize']
+                arriesga = vol / 100 * por_unidad
+                base.update(lote=round(lote, 4), riesgo_usd=round(arriesga))
+                if PROBAR:
+                    anotar({**base, 'estado': 'probar', 'detalle': f'saldo {saldo:,.0f}'})
+                    continue
+                g = 10 ** (5 - info['digits'])
+                rel = lambda v: int(round(abs(precio - v) * P / g)) * g  # noqa: E731
+                try:
+                    r = c.pedir(2106, {'ctidTraderAccountId': cid, 'symbolId': info['id'], 'orderType': 1, 'tradeSide': 1 if d > 0 else 2,
+                                       'volume': int(vol), 'relativeStopLoss': rel(x['stop']), 'relativeTakeProfit': rel(x['objetivo']),
+                                       'label': 'demo990901', 'comment': x['id'][:100]}, espera=2126)
+                    pos = r.get('position', {})
+                    anotar({**base, 'estado': 'abierta', 'precio': pos.get('price', precio), 'ticket': pos.get('positionId', ''),
+                            'detalle': f'saldo {saldo:,.0f}'})
+                except Exception as e:
+                    anotar({**base, 'estado': 'error', 'detalle': str(e)[:200]})
+                time.sleep(1)
+        posiciones(c, cid)
+    finally:
+        c.cerrar()
+
+
+if __name__ == '__main__':
+    main()

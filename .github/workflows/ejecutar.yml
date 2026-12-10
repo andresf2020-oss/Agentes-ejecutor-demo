@@ -1,0 +1,45 @@
+name: Ejecutor demo cTrader
+on:
+  push:
+    paths: ['ordenes/ordenes_demo.json', 'pedir_probar.txt']
+  schedule:
+    - cron: '20 11 * * 1-5'   # 6:20 AM Bogotá: reintenta las "lejos" y actualiza posiciones antes del aviso de la mañana
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ejecutor
+  cancel-in-progress: false
+jobs:
+  ejecutar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install websocket-client==1.8.0 cryptography
+      - name: Esperar a las 6:05 PM Bogotá (pasado el cambio de día del bróker)
+        if: github.event_name == 'push' && !contains(github.event.head_commit.message, 'probar')
+        run: |
+          ahora=$(date -u +%s); obj=$(date -u -d "today 23:05" +%s)
+          if [ $ahora -lt $obj ] && [ $((obj-ahora)) -lt 3000 ]; then echo "espero $((obj-ahora)) s"; sleep $((obj-ahora)); fi
+      - name: Ejecutar
+        env:
+          CTRADER_CLIENT_ID: ${{ secrets.CTRADER_CLIENT_ID }}
+          CTRADER_SECRET: ${{ secrets.CTRADER_SECRET }}
+          CTRADER_ACCESS_TOKEN: ${{ secrets.CTRADER_ACCESS_TOKEN }}
+        run: |
+          mkdir -p resultados
+          git pull -q origin main || true
+          if [ "${{ contains(github.event.head_commit.message, 'probar') }}" = "true" ]; then A=--probar; fi
+          (date -u; python ejecutar.py $A) > resultados/ultima_corrida.txt 2>&1 || true
+          cat resultados/ultima_corrida.txt
+      - name: Guardar resultados
+        run: |
+          git config user.name "ejecutor-demo"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A resultados tokens.enc
+          git commit -m "Resultados del ejecutor" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push && break; sleep 5; done

@@ -29,7 +29,7 @@ class Cliente:
         while True:
             m = json.loads(self.ws.recv())
             if m.get('clientMsgId') == mid or (espera and m.get('payloadType') == espera):
-                if m.get('payloadType') in (2142, 50):
+                if m.get('payloadType') in (2142, 2132, 50):
                     raise RuntimeError(m.get('payload'))
                 return m.get('payload', {})
 

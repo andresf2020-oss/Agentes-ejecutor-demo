@@ -1,4 +1,4 @@
-Thu Dec 10 23:05:00 UTC 2026
+Fri Dec 11 00:03:04 UTC 2026
 saldo demo 10,000.00
-{'id': '2026-12-10_AUDCHF_+1', 'simbolo': 'AUDCHF', 'dir': 1, 'stop': 0.5553564381932369, 'objetivo': 0.5778070782949227, 'lote': '', 'precio': '', 'ticket': '', 'detalle': 'sin precio', 'estado': 'error', 'riesgo_usd': ''}
+{'id': '2026-12-10_AUDCHF_+1', 'simbolo': 'AUDCHF', 'dir': 1, 'stop': 0.5553564381932369, 'objetivo': 0.5778070782949227, 'lote': 0.13, 'precio': 0.56204, 'ticket': '', 'detalle': 'saldo 10,000', 'riesgo_usd': 96, 'estado': 'probar'}
 posiciones abiertas: 0

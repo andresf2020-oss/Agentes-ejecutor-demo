@@ -1,30 +1,6 @@
 {
- "vela": "2026-12-10",
- "creado_utc": "2026-12-11T22:41:49+00:00",
+ "vela": "2026-12-11",
+ "creado_utc": "2026-12-11T22:42:11+00:00",
  "cuenta_usd": 50000.0,
- "ordenes": [
-  {
-   "id": "2026-12-10_AUDCHF_+1",
-   "simbolo": "AUDCHF",
-   "dir": 1,
-   "entrada": 0.5628399848937988,
-   "stop": 0.5553564381932369,
-   "objetivo": 0.5778070782949227,
-   "atr": 0.004989031133707966,
-   "riesgo_usd": 500.0,
-   "pct": 0.01,
-   "lote_ref": 0.6,
-   "principal": true,
-   "sistemas": [
-    "am_contrario",
-    "bono10_6m",
-    "carry_bc",
-    "sin_filtro",
-    "unif_fx_A",
-    "unif_fx_B"
-   ],
-   "moneda": "CHF",
-   "usd_por_moneda": 1.0996744963490808
-  }
- ]
+ "ordenes": []
 }

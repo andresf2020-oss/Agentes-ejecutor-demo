@@ -49,19 +49,41 @@ def hechas():
 
 
 def precios(c, cid, ids):
+    """bid/ask por símbolo: eventos de precio (hasta 30 s) y, si falta, el cierre de la última vela de 1 minuto."""
+    c.spots.clear()
     c.pedir(2127, {'ctidTraderAccountId': cid, 'symbolId': ids})
-    out, fin = {}, time.time() + 15
-    while time.time() < fin and len(out) < len(ids):
-        import json as _j
-        m = _j.loads(c.ws.recv())
+    out = {}
+
+    def tomar(p):
+        q = out.setdefault(p['symbolId'], {})
+        for k in ('bid', 'ask'):
+            if k in p:
+                q[k] = p[k] / P
+
+    for p in c.spots:
+        tomar(p)
+    fin = time.time() + 30
+    while time.time() < fin and sum(1 for v in out.values() if 'bid' in v and 'ask' in v) < len(ids):
+        try:
+            m = json.loads(c.ws.recv())
+        except Exception:
+            break
         if m.get('payloadType') == 2131:
-            p = m['payload']
-            q = out.setdefault(p['symbolId'], {})
-            for k in ('bid', 'ask'):
-                if k in p:
-                    q[k] = p[k] / P
-            if 'bid' not in q or 'ask' not in q:
-                continue
+            tomar(m['payload'])
+    for sid in ids:
+        q = out.get(sid, {})
+        if 'bid' in q and 'ask' in q:
+            continue
+        try:
+            r = c.pedir(2137, {'ctidTraderAccountId': cid, 'symbolId': sid, 'period': 1,
+                               'fromTimestamp': int((time.time() - 3 * 3600) * 1000), 'toTimestamp': int(time.time() * 1000)})
+            b = r.get('trendbar', [])
+            if b:
+                cierre = (b[-1]['low'] + b[-1].get('deltaClose', 0)) / P
+                out[sid] = {'bid': q.get('bid', cierre), 'ask': q.get('ask', cierre)}
+                print('precio por vela M1', sid, cierre)
+        except Exception as e:
+            print('sin vela M1', sid, e)
     return {k: v for k, v in out.items() if 'bid' in v and 'ask' in v}
 
 

@@ -16,6 +16,7 @@ HOST = 'wss://demo.ctraderapi.com:5036'  # SOLO demo: este repositorio nunca se 
 class Cliente:
     def __init__(self):
         self.ws = websocket.create_connection(HOST, timeout=30)
+        self.spots = []
         self.k = {n: os.environ.get(n, '') for n in ('CTRADER_CLIENT_ID', 'CTRADER_SECRET', 'CTRADER_ACCESS_TOKEN')}
         t = leer_tokens()
         if t:
@@ -28,6 +29,8 @@ class Cliente:
         self.ws.send(json.dumps({'clientMsgId': mid, 'payloadType': tipo, 'payload': payload}))
         while True:
             m = json.loads(self.ws.recv())
+            if m.get('payloadType') == 2131:  # precios que llegan mientras se espera otra respuesta
+                self.spots.append(m.get('payload', {}))
             if m.get('clientMsgId') == mid or (espera and m.get('payloadType') == espera):
                 if m.get('payloadType') in (2142, 2132, 50):
                     raise RuntimeError(m.get('payload'))

@@ -186,7 +186,7 @@ def main():
                                        'volume': int(vol), 'relativeStopLoss': rel(x['stop']), 'relativeTakeProfit': rel(x['objetivo']),
                                        'label': 'demo990901', 'comment': x['id'][:100]}, espera=2126)
                     pos = r.get('position', {})
-                    anotar({**base, 'estado': 'abierta', 'precio': pos.get('price', precio), 'ticket': pos.get('positionId', ''),
+                    anotar({**base, 'estado': 'abierta', 'precio': pos.get('price') or precio, 'ticket': pos.get('positionId', ''),
                             'detalle': f'saldo {saldo:,.0f}'})
                 except Exception as e:
                     anotar({**base, 'estado': 'error', 'detalle': str(e)[:200]})

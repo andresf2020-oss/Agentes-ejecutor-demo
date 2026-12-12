@@ -1,0 +1,55 @@
+name: Datos 1H Dukascopy (investigación prop firms)
+# Solo baja velas públicas de Dukascopy y las guarda en datos_h1/. No usa secretos ni toca el ejecutor.
+on:
+  push:
+    branches: ['claude/project-thread-4wzehn']
+    paths: ['datos_h1/pedir.txt']
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        grupo:
+          - 'EURUSD GBPUSD AUDUSD NZDUSD USDJPY USDCHF'
+          - 'USDCAD EURGBP EURJPY EURCHF EURAUD EURNZD'
+          - 'EURCAD GBPJPY GBPCHF GBPAUD GBPNZD GBPCAD'
+          - 'AUDJPY AUDCHF AUDNZD AUDCAD NZDJPY NZDCHF'
+          - 'NZDCAD CADJPY CADCHF CHFJPY XAUUSD XAGUSD'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas pyarrow
+      - name: Bajar (3 pasadas para reanudar cortes)
+        env:
+          SALIDA_H1: ${{ github.workspace }}/salida
+        run: |
+          for i in 1 2 3; do python herramientas/dukascopy.py --desde 2013 ${{ matrix.grupo }} || true; sleep 30; done
+          ls -la salida || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h1-${{ strategy.job-index }}
+          path: salida/*.parquet
+  guardar:
+    needs: bajar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artefactos
+      - name: Guardar en la rama
+        run: |
+          mkdir -p datos_h1
+          find artefactos -name '*.parquet' -exec cp {} datos_h1/ \;
+          ls -la datos_h1 > datos_h1/listado.txt
+          git config user.name "datos-bot"; git config user.email "actions@github.com"
+          git add datos_h1
+          git commit -m "Velas 1H Dukascopy" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep 5; done

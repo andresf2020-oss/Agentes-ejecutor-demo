@@ -31,7 +31,7 @@ PARES = ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD', 'USDJPY', 'USDCHF', 'USDCAD',
          'GBPJPY', 'GBPCHF', 'GBPAUD', 'GBPNZD', 'GBPCAD',
          'AUDJPY', 'AUDCHF', 'AUDNZD', 'AUDCAD', 'NZDJPY', 'NZDCHF', 'NZDCAD',
          'CADJPY', 'CADCHF', 'CHFJPY', 'XAUUSD', 'XAGUSD']
-PAUSA = 1.5
+PAUSA = 0.5
 
 
 def decimales(par):
@@ -40,10 +40,10 @@ def decimales(par):
 
 def bajar_mes(par, anio, mes):
     url = f'https://datafeed.dukascopy.com/datafeed/{par}/{anio}/{mes - 1:02d}/BID_candles_hour_1.bi5'
-    for intento in range(6):
+    for intento in range(4):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-            datos = urllib.request.urlopen(req, timeout=40).read()
+            datos = urllib.request.urlopen(req, timeout=20).read()
             break
         except urllib.error.HTTPError as e:
             if e.code == 404:

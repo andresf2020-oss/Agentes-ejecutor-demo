@@ -13,12 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        grupo:
-          - 'EURUSD GBPUSD AUDUSD NZDUSD USDJPY USDCHF'
-          - 'USDCAD EURGBP EURJPY EURCHF EURAUD EURNZD'
-          - 'EURCAD GBPJPY GBPCHF GBPAUD GBPNZD GBPCAD'
-          - 'AUDJPY AUDCHF AUDNZD AUDCAD NZDJPY NZDCHF'
-          - 'NZDCAD CADJPY CADCHF CHFJPY XAUUSD XAGUSD'
+        grupo: ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD', 'USDJPY', 'USDCHF', 'USDCAD', 'EURGBP', 'EURJPY', 'EURCHF', 'EURAUD', 'EURNZD', 'EURCAD', 'GBPJPY', 'GBPCHF', 'GBPAUD', 'GBPNZD', 'GBPCAD', 'AUDJPY', 'AUDCHF', 'AUDNZD', 'AUDCAD', 'NZDJPY', 'NZDCHF', 'NZDCAD', 'CADJPY', 'CADCHF', 'CHFJPY', 'XAUUSD', 'XAGUSD']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,12 +25,12 @@ jobs:
           mkdir -p salida
           for p in ${{ matrix.grupo }}; do [ -f datos_h1/$p.parquet ] && cp datos_h1/$p.parquet salida/ || true; done
       - name: Bajar (pasadas para reanudar cortes, máx 150 min)
-        timeout-minutes: 150
+        timeout-minutes: 200
         continue-on-error: true
         env:
           SALIDA_H1: ${{ github.workspace }}/salida
         run: |
-          for i in 1 2 3 4 5 6; do timeout 25m python -u herramientas/dukascopy.py --desde 2013 ${{ matrix.grupo }} || true; sleep 30; done
+          for i in 1 2 3 4 5 6 7 8; do timeout 25m python -u herramientas/dukascopy.py --desde 2013 ${{ matrix.grupo }} || true; sleep 30; done
           ls -la salida || true
       - uses: actions/upload-artifact@v4
         if: always()

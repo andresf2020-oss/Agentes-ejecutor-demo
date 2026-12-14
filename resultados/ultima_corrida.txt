@@ -1,4 +1,4 @@
-Mon Dec 14 12:59:05 UTC 2026
+Mon Dec 14 23:05:00 UTC 2026
 saldo demo 10,000.00
-sin órdenes vigentes 2026-12-11
-posiciones abiertas: 1
+{'id': '2026-12-14_Copper_-1', 'simbolo': 'Copper', 'dir': -1, 'stop': 5.501123721199122, 'objetivo': 4.896252523269481, 'lote': 0.12, 'precio': 5.2977, 'ticket': 274963542, 'detalle': 'saldo 10,000', 'riesgo_usd': 49, 'estado': 'abierta'}
+posiciones abiertas: 2

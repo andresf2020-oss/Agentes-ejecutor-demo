@@ -146,8 +146,10 @@ def main():
         clave_c = open(CUENTA_C).read().strip() if os.path.exists(CUENTA_C) else ''
         if clave_c:
             cid_c = elegir(demo, clave_c)
-            if cid_c:
+            if cid_c and cid_c != cid_s:
                 trabajos.append((cid_c, [ORD_C], POS_C))
+            elif cid_c:  # misma cuenta para las dos (se distinguen por etiqueta)
+                trabajos[0][1].append(ORD_C)
             else:
                 print('la cuenta de la cartera', clave_c, 'no está autorizada en el token: la cartera va a la de señales')
                 trabajos[0][1].append(ORD_C)

@@ -1,3 +1,10 @@
-Tue Dec 15 12:48:04 UTC 2026
+Tue Dec 15 16:49:49 UTC 2026
 saldo demo 10,000.00
+{'id': 'C_PRUEBA_2026-12-09_NatGas_+1', 'simbolo': 'NatGas', 'dir': 1, 'stop': 3.173679072914082, 'objetivo': 3.933641854171837, 'lote': '', 'precio': 3.715, 'ticket': '', 'detalle': 'a 1.71 ATR', 'estado': 'lejos', 'riesgo_usd': ''}
+{'id': 'C_PRUEBA_2026-12-09_EURGBP_-1', 'simbolo': 'EURGBP', 'dir': -1, 'stop': 0.8386850268281274, 'objetivo': 0.8261899463437454, 'lote': '', 'precio': 0.83772, 'ticket': '', 'detalle': 'a 1.15 ATR', 'estado': 'lejos', 'riesgo_usd': ''}
+{'id': 'C_PRUEBA_2026-12-09_GER40_+1', 'simbolo': 'GER40', 'dir': 1, 'stop': 25429.627941227278, 'objetivo': 27191.444117545452, 'lote': '', 'precio': 25145.1, 'ticket': '', 'detalle': 'a 2.23 ATR', 'estado': 'lejos', 'riesgo_usd': ''}
+{'id': 'C_PRUEBA_2026-12-10_BTCUSD_-1', 'simbolo': 'BTCUSD', 'dir': -1, 'stop': 52688.420699727176, 'objetivo': 36613.66860054564, 'lote': '', 'precio': 44960.84, 'ticket': '', 'detalle': 'a 0.66 ATR', 'estado': 'lejos', 'riesgo_usd': ''}
+{'id': 'C_PRUEBA_2026-12-10_AUDCHF_+1', 'simbolo': 'AUDCHF', 'dir': 1, 'stop': 0.554785606767405, 'objetivo': 0.5786487864651901, 'lote': '', 'precio': 0.55916, 'ticket': '', 'detalle': 'a 0.68 ATR', 'estado': 'lejos', 'riesgo_usd': ''}
+{'id': 'C_PRUEBA_2026-12-11_SpotCrude_-1', 'simbolo': 'SpotCrude', 'dir': -1, 'stop': 82.4572379628832, 'objetivo': 67.1325240742336, 'lote': '', 'precio': 76.135, 'ticket': '', 'detalle': 'a 0.36 ATR', 'estado': 'lejos', 'riesgo_usd': ''}
+{'id': 'C_PRUEBA_2026-12-11_SpotBrent_-1', 'simbolo': 'SpotBrent', 'dir': -1, 'stop': 91.4413118478582, 'objetivo': 75.47137630428358, 'lote': '', 'precio': 84.134, 'ticket': '', 'detalle': 'a 0.56 ATR', 'estado': 'lejos', 'riesgo_usd': ''}
 posiciones abiertas: 2

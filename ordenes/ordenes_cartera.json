@@ -5,12 +5,12 @@
  "vol_objetivo": 10.0,
  "ordenes": [
   {
-   "id": "C_PRUEBA_2026-12-09_NatGas_+1",
+   "id": "C_PRUEBA2_2026-12-09_NatGas_+1",
    "simbolo": "NatGas",
    "dir": 1,
-   "entrada": 3.427,
-   "stop": 3.173679072914082,
-   "objetivo": 3.933641854171837,
+   "entrada": 3.715,
+   "stop": 3.4616790729140816,
+   "objetivo": 4.221641854171836,
    "atr": 0.16888061805727891,
    "pct": 0.00078,
    "sistemas": [
@@ -22,12 +22,12 @@
    "usd_por_moneda": 1.0
   },
   {
-   "id": "C_PRUEBA_2026-12-09_EURGBP_-1",
+   "id": "C_PRUEBA2_2026-12-09_EURGBP_-1",
    "simbolo": "EURGBP",
    "dir": -1,
-   "entrada": 0.83452,
-   "stop": 0.8386850268281274,
-   "objetivo": 0.8261899463437454,
+   "entrada": 0.83772,
+   "stop": 0.8418850268281274,
+   "objetivo": 0.8293899463437453,
    "atr": 0.002776684552084878,
    "pct": 0.00311,
    "sistemas": [
@@ -39,12 +39,12 @@
    "usd_por_moneda": 1.29151
   },
   {
-   "id": "C_PRUEBA_2026-12-09_GER40_+1",
+   "id": "C_PRUEBA2_2026-12-09_GER40_+1",
    "simbolo": "GER40",
    "dir": 1,
-   "entrada": 26016.9,
-   "stop": 25429.627941227278,
-   "objetivo": 27191.444117545452,
+   "entrada": 25145.1,
+   "stop": 24557.827941227275,
+   "objetivo": 26319.644117545446,
    "atr": 391.5147058484836,
    "pct": 0.0024,
    "sistemas": [
@@ -55,12 +55,12 @@
    "usd_por_moneda": 1.07827
   },
   {
-   "id": "C_PRUEBA_2026-12-10_BTCUSD_-1",
+   "id": "C_PRUEBA2_2026-12-10_BTCUSD_-1",
    "simbolo": "BTCUSD",
    "dir": -1,
-   "entrada": 47330.17,
-   "stop": 52688.420699727176,
-   "objetivo": 36613.66860054564,
+   "entrada": 44960.84,
+   "stop": 50319.090699727174,
+   "objetivo": 34244.33860054564,
    "atr": 3572.1671331514513,
    "pct": 0.00153,
    "sistemas": [
@@ -71,12 +71,12 @@
    "usd_por_moneda": 1.0
   },
   {
-   "id": "C_PRUEBA_2026-12-10_AUDCHF_+1",
+   "id": "C_PRUEBA2_2026-12-10_AUDCHF_+1",
    "simbolo": "AUDCHF",
    "dir": 1,
-   "entrada": 0.56274,
-   "stop": 0.554785606767405,
-   "objetivo": 0.5786487864651901,
+   "entrada": 0.55916,
+   "stop": 0.5512056067674049,
+   "objetivo": 0.5750687864651901,
    "atr": 0.00530292882173002,
    "pct": 0.00472,
    "sistemas": [
@@ -89,12 +89,12 @@
    "usd_por_moneda": 1.1591783743682478
   },
   {
-   "id": "C_PRUEBA_2026-12-11_SpotCrude_-1",
+   "id": "C_PRUEBA2_2026-12-11_SpotCrude_-1",
    "simbolo": "SpotCrude",
    "dir": -1,
-   "entrada": 77.349,
-   "stop": 82.4572379628832,
-   "objetivo": 67.1325240742336,
+   "entrada": 76.135,
+   "stop": 81.2432379628832,
+   "objetivo": 65.91852407423362,
    "atr": 3.405491975255468,
    "pct": 0.00021,
    "sistemas": [
@@ -105,12 +105,12 @@
    "usd_por_moneda": 1.0
   },
   {
-   "id": "C_PRUEBA_2026-12-11_SpotBrent_-1",
+   "id": "C_PRUEBA2_2026-12-11_SpotBrent_-1",
    "simbolo": "SpotBrent",
    "dir": -1,
-   "entrada": 86.118,
-   "stop": 91.4413118478582,
-   "objetivo": 75.47137630428358,
+   "entrada": 84.134,
+   "stop": 89.45731184785821,
+   "objetivo": 73.48737630428359,
    "atr": 3.548874565238807,
    "pct": 0.00021,
    "sistemas": [

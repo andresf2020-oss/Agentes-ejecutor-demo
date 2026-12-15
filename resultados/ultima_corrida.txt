@@ -1,12 +1,4 @@
-Tue Dec 15 16:52:47 UTC 2026
+Tue Dec 15 16:55:18 UTC 2026
 saldo demo 10,000.00
-{'id': 'C_PRUEBA2_2026-12-09_NatGas_+1', 'simbolo': 'NatGas', 'dir': 1, 'stop': 3.4616790729140816, 'objetivo': 4.221641854171836, 'lote': 0.01, 'precio': 3.711, 'ticket': '', 'detalle': '', 'estado': 'lote_grande', 'riesgo_usd': 8}
-{'id': 'C_PRUEBA2_2026-12-09_EURGBP_-1', 'simbolo': 'EURGBP', 'dir': -1, 'stop': 0.8418850268281274, 'objetivo': 0.8293899463437453, 'lote': 0.05, 'precio': 0.8378, 'ticket': '', 'detalle': 'saldo 10,000', 'riesgo_usd': 26, 'estado': 'probar'}
-{'id': 'C_PRUEBA2_2026-12-09_GER40_+1', 'simbolo': 'GER40', 'dir': 1, 'stop': 24557.827941227275, 'objetivo': 26319.644117545446, 'lote': 0.1, 'precio': 25160.0, 'ticket': '', 'detalle': '', 'estado': 'lote_grande', 'riesgo_usd': 24}
-{'id': 'C_PRUEBA2_2026-12-10_BTCUSD_-1', 'simbolo': 'BTCUSD', 'dir': -1, 'stop': 50319.090699727174, 'objetivo': 34244.33860054564, 'lote': 0.01, 'precio': 44972.57, 'ticket': '', 'detalle': '', 'estado': 'lote_grande', 'riesgo_usd': 15}
-{'id': 'C_PRUEBA2_2026-12-10_AUDCHF_+1', 'simbolo': 'AUDCHF', 'dir': 1, 'stop': 0.5512056067674049, 'objetivo': 0.5750687864651901, 'lote': 0.05, 'precio': 0.55927, 'ticket': '', 'detalle': 'saldo 10,000', 'riesgo_usd': 47, 'estado': 'probar'}
-sin velas H1 {'ctidTraderAccountId': 49893528, 'errorCode': 'BLOCKED_PAYLOAD_TYPE', 'description': 'You are being rate limited', 'retryAfter': 1}
-{'id': 'C_PRUEBA2_2026-12-11_SpotCrude_-1', 'simbolo': 'SpotCrude', 'dir': -1, 'stop': 81.2432379628832, 'objetivo': 65.91852407423362, 'lote': 0.01, 'precio': 76.085, 'ticket': '', 'detalle': '', 'estado': 'lote_grande', 'riesgo_usd': 2}
-sin velas H1 {'ctidTraderAccountId': 49893528, 'errorCode': 'BLOCKED_PAYLOAD_TYPE', 'description': 'You are being rate limited', 'retryAfter': 1}
-{'id': 'C_PRUEBA2_2026-12-11_SpotBrent_-1', 'simbolo': 'SpotBrent', 'dir': -1, 'stop': 89.45731184785821, 'objetivo': 73.48737630428359, 'lote': 0.01, 'precio': 84.114, 'ticket': '', 'detalle': '', 'estado': 'lote_grande', 'riesgo_usd': 2}
+sin órdenes vigentes ordenes_cartera.json 2026-12-14
 posiciones abiertas: 2

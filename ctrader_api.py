@@ -25,6 +25,17 @@ class Cliente:
             self.k['CTRADER_ACCESS_TOKEN'] = t['access']
 
     def pedir(self, tipo, payload, espera=None):
+        """Si cTrader responde "rate limited" (no hizo nada), espera y repite hasta 4 veces (15 dic: muchas órdenes juntas)."""
+        for intento in range(5):
+            try:
+                return self._pedir(tipo, payload, espera)
+            except RuntimeError as e:
+                info = e.args[0] if e.args and isinstance(e.args[0], dict) else {}
+                if intento == 4 or 'rate limit' not in str(info.get('description', '')).lower():
+                    raise
+                time.sleep(float(info.get('retryAfter', 1)) + 0.5)
+
+    def _pedir(self, tipo, payload, espera=None):
         mid = uuid.uuid4().hex[:12]
         self.ws.send(json.dumps({'clientMsgId': mid, 'payloadType': tipo, 'payload': payload}))
         while True:

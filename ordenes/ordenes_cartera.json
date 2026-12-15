@@ -1,0 +1,125 @@
+{
+ "vela": "2026-12-14",
+ "creado_utc": "2026-12-15T16:48:11+00:00",
+ "cartera": "17 sistemas",
+ "vol_objetivo": 10.0,
+ "ordenes": [
+  {
+   "id": "C_PRUEBA_2026-12-09_NatGas_+1",
+   "simbolo": "NatGas",
+   "dir": 1,
+   "entrada": 3.427,
+   "stop": 3.173679072914082,
+   "objetivo": 3.933641854171837,
+   "atr": 0.16888061805727891,
+   "pct": 0.00078,
+   "sistemas": [
+    "en_dc_sf",
+    "en_sa_sf"
+   ],
+   "etiqueta": "demo990902",
+   "moneda": "USD",
+   "usd_por_moneda": 1.0
+  },
+  {
+   "id": "C_PRUEBA_2026-12-09_EURGBP_-1",
+   "simbolo": "EURGBP",
+   "dir": -1,
+   "entrada": 0.83452,
+   "stop": 0.8386850268281274,
+   "objetivo": 0.8261899463437454,
+   "atr": 0.002776684552084878,
+   "pct": 0.00311,
+   "sistemas": [
+    "fx_ka_ft",
+    "fx_ka_s1"
+   ],
+   "etiqueta": "demo990902",
+   "moneda": "GBP",
+   "usd_por_moneda": 1.29151
+  },
+  {
+   "id": "C_PRUEBA_2026-12-09_GER40_+1",
+   "simbolo": "GER40",
+   "dir": 1,
+   "entrada": 26016.9,
+   "stop": 25429.627941227278,
+   "objetivo": 27191.444117545452,
+   "atr": 391.5147058484836,
+   "pct": 0.0024,
+   "sistemas": [
+    "ix_ka_c"
+   ],
+   "etiqueta": "demo990902",
+   "moneda": "EUR",
+   "usd_por_moneda": 1.07827
+  },
+  {
+   "id": "C_PRUEBA_2026-12-10_BTCUSD_-1",
+   "simbolo": "BTCUSD",
+   "dir": -1,
+   "entrada": 47330.17,
+   "stop": 52688.420699727176,
+   "objetivo": 36613.66860054564,
+   "atr": 3572.1671331514513,
+   "pct": 0.00153,
+   "sistemas": [
+    "cr_sa_ft"
+   ],
+   "etiqueta": "demo990902",
+   "moneda": "USD",
+   "usd_por_moneda": 1.0
+  },
+  {
+   "id": "C_PRUEBA_2026-12-10_AUDCHF_+1",
+   "simbolo": "AUDCHF",
+   "dir": 1,
+   "entrada": 0.56274,
+   "stop": 0.554785606767405,
+   "objetivo": 0.5786487864651901,
+   "atr": 0.00530292882173002,
+   "pct": 0.00472,
+   "sistemas": [
+    "fx_ka_cf",
+    "fx_ka_ft",
+    "fx_ka_s1"
+   ],
+   "etiqueta": "demo990902",
+   "moneda": "CHF",
+   "usd_por_moneda": 1.1591783743682478
+  },
+  {
+   "id": "C_PRUEBA_2026-12-11_SpotCrude_-1",
+   "simbolo": "SpotCrude",
+   "dir": -1,
+   "entrada": 77.349,
+   "stop": 82.4572379628832,
+   "objetivo": 67.1325240742336,
+   "atr": 3.405491975255468,
+   "pct": 0.00021,
+   "sistemas": [
+    "en_dc_sf"
+   ],
+   "etiqueta": "demo990902",
+   "moneda": "USD",
+   "usd_por_moneda": 1.0
+  },
+  {
+   "id": "C_PRUEBA_2026-12-11_SpotBrent_-1",
+   "simbolo": "SpotBrent",
+   "dir": -1,
+   "entrada": 86.118,
+   "stop": 91.4413118478582,
+   "objetivo": 75.47137630428358,
+   "atr": 3.548874565238807,
+   "pct": 0.00021,
+   "sistemas": [
+    "en_dc_sf"
+   ],
+   "etiqueta": "demo990902",
+   "moneda": "USD",
+   "usd_por_moneda": 1.0
+  }
+ ],
+ "prueba": true
+}

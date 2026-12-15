@@ -1,13 +1,13 @@
 """Ejecutor de señales DEMO en cTrader (corre en GitHub Actions; 10 dic 2026, Andrés eligió GitHub Actions).
 
-Lee ordenes/ordenes_demo.json (lo sube la nube a las 5:41 PM Bogotá) y abre cada orden a mercado en la cuenta DEMO de
+Lee ordenes/ordenes_demo.json y ordenes/ordenes_cartera.json (los sube la nube a las 5:41 PM Bogotá) y abre cada orden a mercado en la cuenta DEMO de
 cTrader con su stop y objetivo. Protecciones (iguales al ejecutor de MT5):
   - solo se conecta al servidor DEMO (demo.ctraderapi.com) y solo usa cuentas con isLive = false;
   - órdenes de los últimos 3 días, nunca la misma dos veces (resultados/ejecutadas.csv); "lejos" se reintenta;
   - no abre si el precio está a más de 0,3 ATR de la entrada, ni si ya tocó stop u objetivo desde la señal ("vencida");
   - lote = riesgo % del SALDO REAL de la cuenta / pérdida por unidad hasta el stop (redondeo hacia abajo); si el mínimo
     arriesga más de 1,5 veces lo previsto, no abre;
-  - etiqueta "demo990901" y comentario con el id. Nunca cierra ni modifica posiciones.
+  - etiqueta de la orden ("demo990901" señales; "demo990902" cartera de 17 sistemas) y comentario con el id. Nunca cierra ni modifica posiciones.
 Siempre escribe resultados/posiciones.csv (posiciones abiertas, a mano o del ejecutor) para los avisos de Telegram.
 Uso: python ejecutar.py [--probar]
 """
@@ -22,6 +22,7 @@ from ctrader_api import Cliente
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ORD = os.path.join(BASE, 'ordenes', 'ordenes_demo.json')
+ORD_C = os.path.join(BASE, 'ordenes', 'ordenes_cartera.json')  # cartera de 17 sistemas (15 dic), etiqueta demo990902
 EJE = os.path.join(BASE, 'resultados', 'ejecutadas.csv')
 POS = os.path.join(BASE, 'resultados', 'posiciones.csv')
 SIM = json.load(open(os.path.join(BASE, 'simbolos.json')))
@@ -131,13 +132,14 @@ def main():
         t = c.pedir(2121, {'ctidTraderAccountId': cid}).get('trader', {})
         saldo = t.get('balance', 0) / 10 ** t.get('moneyDigits', 2)
         print(f'saldo demo {saldo:,.2f}')
-        o = json.load(open(ORD, encoding='utf-8')) if os.path.exists(ORD) else {'vela': '', 'ordenes': []}
-        vela = o.get('vela') or ''
         hoy = (datetime.now(timezone.utc) - timedelta(hours=5)).date()
-        ok = vela and (hoy - datetime.strptime(vela, '%Y-%m-%d').date()).days <= 3 and o.get('ordenes')
-        if not ok:
-            print('sin órdenes vigentes', vela)
-        else:
+        for ruta in (ORD, ORD_C):
+            o = json.load(open(ruta, encoding='utf-8')) if os.path.exists(ruta) else {'vela': '', 'ordenes': []}
+            vela = o.get('vela') or ''
+            ok = vela and (hoy - datetime.strptime(vela, '%Y-%m-%d').date()).days <= 3 and o.get('ordenes')
+            if not ok:
+                print('sin órdenes vigentes', os.path.basename(ruta), vela)
+                continue
             ya = hechas()
             pend = [x for x in o['ordenes'] if x['id'] not in ya and x['simbolo'] in SIM]
             px = precios(c, cid, sorted({SIM[x['simbolo']]['id'] for x in pend})) if pend else {}
@@ -184,7 +186,7 @@ def main():
                 try:
                     r = c.pedir(2106, {'ctidTraderAccountId': cid, 'symbolId': info['id'], 'orderType': 1, 'tradeSide': 1 if d > 0 else 2,
                                        'volume': int(vol), 'relativeStopLoss': rel(x['stop']), 'relativeTakeProfit': rel(x['objetivo']),
-                                       'label': 'demo990901', 'comment': x['id'][:100]}, espera=2126)
+                                       'label': x.get('etiqueta', 'demo990901'), 'comment': x['id'][:100]}, espera=2126)
                     pos = r.get('position', {})
                     anotar({**base, 'estado': 'abierta', 'precio': pos.get('price') or precio, 'ticket': pos.get('positionId', ''),
                             'detalle': f'saldo {saldo:,.0f}'})

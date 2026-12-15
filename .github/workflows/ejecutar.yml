@@ -1,7 +1,7 @@
 name: Ejecutor demo cTrader
 on:
   push:
-    paths: ['ordenes/ordenes_demo.json', 'pedir_probar.txt']
+    paths: ['ordenes/ordenes_demo.json', 'ordenes/ordenes_cartera.json', 'pedir_probar.txt']
   schedule:
     - cron: '20 11 * * 1-5'   # 6:20 AM Bogotá: reintenta las "lejos" y actualiza posiciones antes del aviso de la mañana
   workflow_dispatch:

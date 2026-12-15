@@ -1,25 +1,6 @@
 {
- "vela": "2026-12-14",
- "creado_utc": "2026-12-14T22:41:57+00:00",
+ "vela": "2026-12-15",
+ "creado_utc": "2026-12-15T22:41:53+00:00",
  "cuenta_usd": 50000.0,
- "ordenes": [
-  {
-   "id": "2026-12-14_Copper_-1",
-   "simbolo": "Copper",
-   "dir": -1,
-   "entrada": 5.299499988555908,
-   "stop": 5.501123721199122,
-   "objetivo": 4.896252523269481,
-   "atr": 0.1344158217621428,
-   "riesgo_usd": 250.0,
-   "pct": 0.005,
-   "lote_ref": 0.61,
-   "principal": false,
-   "sistemas": [
-    "materias_sem_mm156"
-   ],
-   "moneda": "USD",
-   "usd_por_moneda": 1.0
-  }
- ]
+ "ordenes": []
 }

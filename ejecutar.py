@@ -25,6 +25,7 @@ ORD = os.path.join(BASE, 'ordenes', 'ordenes_demo.json')
 ORD_C = os.path.join(BASE, 'ordenes', 'ordenes_cartera.json')  # cartera de 17 sistemas (15 dic), etiqueta demo990902
 EJE = os.path.join(BASE, 'resultados', 'ejecutadas.csv')
 POS = os.path.join(BASE, 'resultados', 'posiciones.csv')
+POS_C = os.path.join(BASE, 'resultados', 'posiciones_cartera.csv')
 SIM = json.load(open(os.path.join(BASE, 'simbolos.json')))
 TOL = 0.3
 PROBAR = '--probar' in sys.argv
@@ -103,11 +104,11 @@ def extremos(c, cid, sid, desde):
         return None
 
 
-def posiciones(c, cid):
+def posiciones(c, cid, fpos=POS):
     r = c.pedir(2124, {'ctidTraderAccountId': cid})
     nombre = {v['id']: k for k, v in SIM.items()}
-    os.makedirs(os.path.dirname(POS), exist_ok=True)
-    with open(POS, 'w', newline='', encoding='utf-8') as fh:
+    os.makedirs(os.path.dirname(fpos), exist_ok=True)
+    with open(fpos, 'w', newline='', encoding='utf-8') as fh:
         w = csv.writer(fh)
         w.writerow(['simbolo', 'dir', 'lote', 'precio', 'sl', 'tp', 'etiqueta', 'hora_utc'])
         for p in r.get('position', []):
@@ -119,21 +120,52 @@ def posiciones(c, cid):
     print('posiciones abiertas:', len(r.get('position', [])))
 
 
+CUENTA_SENALES = 49893528  # ctidTraderAccountId de la demo de 10.000 (señales de siempre); 15 dic: se fija para no
+#                            mezclarla con la demo nueva de la cartera
+CUENTA_C = os.path.join(BASE, 'cuenta_cartera.txt')  # número (login o ctid) de la demo de 100.000 de la cartera
+
+
+def elegir(demo, clave):
+    for a in demo:
+        if str(clave) in (str(a.get('ctidTraderAccountId')), str(a.get('traderLogin'))):
+            return a['ctidTraderAccountId']
+    return None
+
+
 def main():
     c = Cliente()
     try:
         c.app()
         demo = [a for a in c.cuentas() if not a.get('isLive')]
+        print('cuentas demo autorizadas:', [(a.get('ctidTraderAccountId'), a.get('traderLogin')) for a in demo])
         if not demo:
             print('sin cuenta demo: no se hace nada')
             return
-        cid = demo[0]['ctidTraderAccountId']
+        cid_s = elegir(demo, CUENTA_SENALES) or demo[0]['ctidTraderAccountId']
+        trabajos = [(cid_s, [ORD], POS)]
+        clave_c = open(CUENTA_C).read().strip() if os.path.exists(CUENTA_C) else ''
+        if clave_c:
+            cid_c = elegir(demo, clave_c)
+            if cid_c:
+                trabajos.append((cid_c, [ORD_C], POS_C))
+            else:
+                print('la cuenta de la cartera', clave_c, 'no está autorizada en el token: la cartera no opera')
+        else:
+            trabajos[0][1].append(ORD_C)
+        for cid, rutas, fpos in trabajos:
+            procesar(c, cid, rutas, fpos)
+    finally:
+        c.cerrar()
+
+
+def procesar(c, cid, rutas, fpos):
+    if True:
         c.entrar(cid)
         t = c.pedir(2121, {'ctidTraderAccountId': cid}).get('trader', {})
         saldo = t.get('balance', 0) / 10 ** t.get('moneyDigits', 2)
-        print(f'saldo demo {saldo:,.2f}')
+        print(f'cuenta {cid}: saldo demo {saldo:,.2f}')
         hoy = (datetime.now(timezone.utc) - timedelta(hours=5)).date()
-        for ruta in (ORD, ORD_C):
+        for ruta in rutas:
             o = json.load(open(ruta, encoding='utf-8')) if os.path.exists(ruta) else {'vela': '', 'ordenes': []}
             vela = o.get('vela') or ''
             ok = vela and (hoy - datetime.strptime(vela, '%Y-%m-%d').date()).days <= 3 and o.get('ordenes')
@@ -193,9 +225,7 @@ def main():
                 except Exception as e:
                     anotar({**base, 'estado': 'error', 'detalle': str(e)[:200]})
                 time.sleep(1)
-        posiciones(c, cid)
-    finally:
-        c.cerrar()
+        posiciones(c, cid, fpos)
 
 
 if __name__ == '__main__':

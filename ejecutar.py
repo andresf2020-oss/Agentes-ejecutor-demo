@@ -149,7 +149,8 @@ def main():
             if cid_c:
                 trabajos.append((cid_c, [ORD_C], POS_C))
             else:
-                print('la cuenta de la cartera', clave_c, 'no está autorizada en el token: la cartera no opera')
+                print('la cuenta de la cartera', clave_c, 'no está autorizada en el token: la cartera va a la de señales')
+                trabajos[0][1].append(ORD_C)
         else:
             trabajos[0][1].append(ORD_C)
         for cid, rutas, fpos in trabajos:

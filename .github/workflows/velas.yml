@@ -3,7 +3,7 @@ on:
   push:
     paths: ['pedir_velas.txt']
   schedule:
-    - cron: '3 22 * * 0-5'   # 5:03 PM Bogotá, recién cerrado el día de Nueva York (en verano cierra 1 h antes)
+    - cron: '1 22 * * 0-5'   # 5:01 PM Bogotá, recién cerrado el día de Nueva York (en verano cierra 1 h antes)
   workflow_dispatch:
 permissions:
   contents: write

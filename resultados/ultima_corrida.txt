@@ -1,7 +1,7 @@
-Thu Dec 17 11:52:05 UTC 2026
+Thu Dec 17 23:05:01 UTC 2026
 cuentas demo autorizadas: [(49893528, 5387042)]
 la cuenta de la cartera 5388885 no está autorizada en el token: la cartera va a la de señales
-cuenta 49893528: saldo demo 10,000.00
-sin órdenes vigentes ordenes_demo.json 2026-12-16
-sin órdenes vigentes ordenes_cartera.json 2026-12-16
-posiciones abiertas: 2
+cuenta 49893528: saldo demo 9,954.52
+sin órdenes vigentes ordenes_demo.json 2026-12-17
+sin órdenes vigentes ordenes_cartera.json 2026-12-17
+posiciones abiertas: 1

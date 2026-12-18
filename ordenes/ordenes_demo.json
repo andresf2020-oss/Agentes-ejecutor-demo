@@ -1,6 +1,27 @@
 {
- "vela": "2026-12-17",
- "creado_utc": "2026-12-17T22:41:45+00:00",
+ "vela": "2026-12-18",
+ "creado_utc": "2026-12-18T22:41:49+00:00",
  "cuenta_usd": 50000.0,
- "ordenes": []
+ "ordenes": [
+  {
+   "id": "2026-12-18_GBPNZD_-1",
+   "simbolo": "GBPNZD",
+   "dir": -1,
+   "entrada": 2.384929895401001,
+   "stop": 2.4034238951582507,
+   "objetivo": 2.347941895886501,
+   "atr": 0.012329333171499831,
+   "riesgo_usd": 250.0,
+   "pct": 0.005,
+   "lote_ref": 0.25,
+   "principal": false,
+   "sistemas": [
+    "am_contrario",
+    "fx_sent",
+    "sin_filtro"
+   ],
+   "moneda": "NZD",
+   "usd_por_moneda": 0.53478
+  }
+ ]
 }

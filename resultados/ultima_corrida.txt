@@ -1,7 +1,7 @@
-Fri Dec 18 11:52:49 UTC 2026
+Fri Dec 18 23:05:00 UTC 2026
 cuentas demo autorizadas: [(49893528, 5387042)]
 la cuenta de la cartera 5388885 no está autorizada en el token: la cartera va a la de señales
 cuenta 49893528: saldo demo 9,954.52
-sin órdenes vigentes ordenes_demo.json 2026-12-17
-sin órdenes vigentes ordenes_cartera.json 2026-12-17
+{'id': '2026-12-18_GBPNZD_-1', 'simbolo': 'GBPNZD', 'dir': -1, 'stop': 2.4034238951582507, 'objetivo': 2.347941895886501, 'lote': 0.04, 'precio': 2.38476, 'ticket': '', 'detalle': "{'errorCode': 'MARKET_CLOSED', 'ctidTraderAccountId': 49893528, 'description': 'Trading is not available: Market is closed.'}", 'riesgo_usd': 40, 'estado': 'error'}
+sin órdenes vigentes ordenes_cartera.json 2026-12-18
 posiciones abiertas: 1
